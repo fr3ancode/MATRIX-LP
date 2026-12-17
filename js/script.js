@@ -109,24 +109,26 @@ function initMatrixRain() {
     columns = Math.max(1, Math.floor(width / columnWidth));
     drops = new Array(columns).fill(0).map(() => Math.random() * -30);
     dropTerms = new Array(columns).fill(0).map(pickTerm);
-    dropSpeed = new Array(columns).fill(0).map(() => 0.5 + Math.random() * 0.7);
+    dropSpeed = new Array(columns).fill(0).map(() => 0.12 + Math.random() * 0.18);
   }
 
   function draw() {
-    ctx.fillStyle = 'rgba(5, 6, 8, 0.1)';
+    ctx.fillStyle = 'rgba(5, 6, 8, 0.08)';
     ctx.fillRect(0, 0, width, height);
 
-    ctx.font = '600 13px "Courier New", monospace';
+    ctx.font = '700 16px "Courier New", monospace';
     ctx.textAlign = 'center';
+    ctx.shadowColor = 'rgba(110, 231, 196, 0.6)';
+    ctx.shadowBlur = 8;
 
     for (let i = 0; i < columns; i++) {
       const text = dropTerms[i];
       const x = i * columnWidth + columnWidth / 2;
       const y = drops[i] * rowHeight;
 
-      const grad = ctx.createLinearGradient(0, y - 60, 0, y);
+      const grad = ctx.createLinearGradient(0, y - 90, 0, y);
       grad.addColorStop(0, 'rgba(52, 211, 153, 0)');
-      grad.addColorStop(1, 'rgba(110, 231, 196, 0.9)');
+      grad.addColorStop(1, 'rgba(142, 245, 211, 1)');
       ctx.fillStyle = grad;
       ctx.fillText(text, x, y);
 
