@@ -353,19 +353,25 @@ section { padding: 110px 0; position: relative; }
   top: var(--top);
   width: var(--size);
   aspect-ratio: 1 / 1;
+  transition: transform 0.3s ease;
 }
+
+.gear:hover { transform: scale(1.08); z-index: 50; }
 
 .gear-spin {
   position: absolute;
   inset: 0;
+  z-index: 1;
   animation: var(--dir) var(--dur) linear infinite;
   filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
+  transition: filter 0.3s ease;
 }
 
 .gear-tooth {
   fill: var(--bg-card);
   stroke: var(--border);
   stroke-width: 1.4;
+  transition: stroke 0.3s ease, fill 0.3s ease;
 }
 
 .gear-hub {
@@ -373,6 +379,7 @@ section { padding: 110px 0; position: relative; }
   stroke: var(--border);
   stroke-width: 1.2;
   stroke-dasharray: 3 4;
+  transition: stroke 0.3s ease;
 }
 
 .gear-main .gear-tooth { stroke: rgba(52, 211, 153, 0.45); }
@@ -380,9 +387,17 @@ section { padding: 110px 0; position: relative; }
 .gear-tooth-accent { fill: rgba(52, 211, 153, 0.16); stroke: var(--green-2); }
 .gear-hub-accent { fill: rgba(5, 6, 8, 0.4); stroke: var(--mint); }
 
+.gear:hover .gear-spin {
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,0.4)) drop-shadow(0 0 16px rgba(110, 231, 196, 0.5));
+}
+
+.gear:hover .gear-tooth { stroke: var(--mint); }
+.gear:hover .gear-hub { stroke: var(--mint); }
+
 .gear-label {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -394,9 +409,12 @@ section { padding: 110px 0; position: relative; }
   color: var(--white);
   line-height: 1.15;
   pointer-events: none;
+  transition: color 0.3s ease;
 }
 
 .gear-main .gear-label { font-size: clamp(0.78rem, 1.8vw, 1.15rem); color: var(--mint); }
+
+.gear:hover .gear-label { color: var(--mint); }
 
 @keyframes spin-cw {
   from { transform: rotate(0deg); }
