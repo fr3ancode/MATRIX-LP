@@ -112,11 +112,14 @@ function initMatrixRain() {
     dropSpeed = new Array(columns).fill(0).map(() => 0.12 + Math.random() * 0.18);
   }
 
+  const hebrewPattern = /[\u0590-\u05FF]/;
+  const latinFont = '700 16px "Courier New", monospace';
+  const hebrewFont = '700 16px "Rubik", "Segoe UI", sans-serif';
+
   function draw() {
     ctx.fillStyle = 'rgba(5, 6, 8, 0.08)';
     ctx.fillRect(0, 0, width, height);
 
-    ctx.font = '700 16px "Courier New", monospace';
     ctx.textAlign = 'center';
     ctx.shadowColor = 'rgba(110, 231, 196, 0.6)';
     ctx.shadowBlur = 8;
@@ -125,6 +128,8 @@ function initMatrixRain() {
       const text = dropTerms[i];
       const x = i * columnWidth + columnWidth / 2;
       const y = drops[i] * rowHeight;
+
+      ctx.font = hebrewPattern.test(text) ? hebrewFont : latinFont;
 
       const grad = ctx.createLinearGradient(0, y - 90, 0, y);
       grad.addColorStop(0, 'rgba(52, 211, 153, 0)');
