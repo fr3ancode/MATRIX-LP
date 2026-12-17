@@ -224,12 +224,12 @@ p { color: var(--gray); }
   width: 100%;
   margin: 0 auto;
   padding-top: 64px;
-  padding-bottom: 48px;
+  padding-bottom: 64px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
-  gap: 32px;
+  gap: 64px;
 }
 
 .hero-message {
@@ -242,11 +242,10 @@ p { color: var(--gray); }
 
 .hero h1 { margin-bottom: 26px; font-size: clamp(2.6rem, 6.2vw, 4.6rem); }
 
-.hero-sub {
-  font-size: 1.3rem;
-  max-width: 720px;
-  margin: 0 auto 40px;
-  color: #c3c9d1;
+.hero-tagline {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: clamp(1.5rem, 3.4vw, 2.7rem);
 }
 
 .hero-actions {
@@ -263,16 +262,6 @@ p { color: var(--gray); }
   flex-direction: column;
   align-items: center;
   gap: 28px;
-  width: 100%;
-}
-
-.hero-stats {
-  display: flex;
-  justify-content: center;
-  gap: 64px;
-  flex-wrap: wrap;
-  padding-top: 40px;
-  border-top: 1px solid var(--border);
   width: 100%;
 }
 
@@ -302,23 +291,6 @@ p { color: var(--gray); }
 }
 
 .hero-partner-logo svg { width: 22px; height: 22px; flex-shrink: 0; }
-
-.stat { display: flex; flex-direction: column; gap: 4px; }
-
-.stat-num {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 900;
-  font-variant-numeric: tabular-nums;
-  direction: ltr;
-  unicode-bidi: isolate;
-  background: linear-gradient(90deg, var(--green-2), var(--mint));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.stat-label { font-size: 0.85rem; color: var(--gray-dim); }
 
 .scroll-cue {
   position: absolute;
@@ -896,10 +868,10 @@ button:focus-visible,
   .team-grid { grid-template-columns: 1fr; }
   .process-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
-  .hero-stats { gap: 28px; }
   .hero-partners { gap: 10px; }
   .hero-partner-logo { font-size: 0.72rem; padding: 6px 8px 6px 14px; }
   .hero-partner-logo svg { width: 18px; height: 18px; }
+  .hero-tagline { white-space: normal; }
   .stats-bar-grid { gap: 28px 40px; }
   section { padding: 80px 0; }
 }
