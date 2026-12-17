@@ -113,23 +113,19 @@ function initMatrixRain() {
   }
 
   function draw() {
-    ctx.fillStyle = 'rgba(5, 6, 8, 0.05)';
+    ctx.fillStyle = 'rgba(5, 6, 8, 0.35)';
     ctx.fillRect(0, 0, width, height);
 
     ctx.font = '700 16px "Courier New", monospace';
     ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(110, 231, 196, 0.6)';
-    ctx.shadowBlur = 8;
+    ctx.shadowBlur = 0;
 
     for (let i = 0; i < columns; i++) {
       const text = dropTerms[i];
       const x = i * columnWidth + columnWidth / 2;
       const y = drops[i] * rowHeight;
 
-      const grad = ctx.createLinearGradient(0, y - 90, 0, y);
-      grad.addColorStop(0, 'rgba(52, 211, 153, 0)');
-      grad.addColorStop(1, 'rgba(142, 245, 211, 1)');
-      ctx.fillStyle = grad;
+      ctx.fillStyle = 'rgba(142, 245, 211, 0.95)';
       ctx.fillText(text, x, y);
 
       if (y > height && Math.random() > 0.985) {
