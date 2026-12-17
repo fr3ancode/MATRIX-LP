@@ -89,9 +89,9 @@ function initMatrixRain() {
 
   const terms = [
     'CPC', 'CPA', 'CPM', 'CTR', 'CVR', 'ROAS', 'ROI', 'KPI', 'PPC', 'SEO',
-    'A/B TEST', 'Google Ads', 'Meta Ads', 'רימרקטינג', 'לידים', 'המרה',
-    'קמפיין', 'תקציב', 'קליק', 'חשיפה', 'יעד קהל', 'בידינג', 'אופטימיזציה',
-    'אנליטיקס', 'קהל יעד', 'ROAS x3', 'קונברז\'ן',
+    'A/B TEST', 'Google Ads', 'Meta Ads', 'Remarketing', 'Leads', 'Conversion',
+    'Campaign', 'Budget', 'Clicks', 'Impressions', 'Target Audience',
+    'Bidding', 'Optimization', 'Analytics', 'Audience', 'Funnel', 'ROAS x3',
   ];
   const rowHeight = 20;
   let columnWidth;
@@ -109,17 +109,14 @@ function initMatrixRain() {
     columns = Math.max(1, Math.floor(width / columnWidth));
     drops = new Array(columns).fill(0).map(() => Math.random() * -30);
     dropTerms = new Array(columns).fill(0).map(pickTerm);
-    dropSpeed = new Array(columns).fill(0).map(() => 0.12 + Math.random() * 0.18);
+    dropSpeed = new Array(columns).fill(0).map(() => 0.035 + Math.random() * 0.055);
   }
 
-  const hebrewPattern = /[\u0590-\u05FF]/;
-  const latinFont = '700 16px "Courier New", monospace';
-  const hebrewFont = '700 16px "Rubik", "Segoe UI", sans-serif';
-
   function draw() {
-    ctx.fillStyle = 'rgba(5, 6, 8, 0.08)';
+    ctx.fillStyle = 'rgba(5, 6, 8, 0.05)';
     ctx.fillRect(0, 0, width, height);
 
+    ctx.font = '700 16px "Courier New", monospace';
     ctx.textAlign = 'center';
     ctx.shadowColor = 'rgba(110, 231, 196, 0.6)';
     ctx.shadowBlur = 8;
@@ -128,8 +125,6 @@ function initMatrixRain() {
       const text = dropTerms[i];
       const x = i * columnWidth + columnWidth / 2;
       const y = drops[i] * rowHeight;
-
-      ctx.font = hebrewPattern.test(text) ? hebrewFont : latinFont;
 
       const grad = ctx.createLinearGradient(0, y - 90, 0, y);
       grad.addColorStop(0, 'rgba(52, 211, 153, 0)');
