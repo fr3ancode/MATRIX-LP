@@ -343,7 +343,7 @@ section { padding: 110px 0; position: relative; }
 .gear-cluster {
   position: relative;
   width: 100%;
-  aspect-ratio: 11 / 10;
+  aspect-ratio: 3 / 2;
   direction: ltr;
 }
 
